@@ -1,9 +1,14 @@
-name: Autopost (manual trigger)
+name: Autopost (schedule + manual trigger)
 
-# Manual-only — дёргает Vercel /api/cron/autopost.
-# Используется когда надо опубликовать пост из очереди прямо сейчас,
-# не дожидаясь планового слота cron'а.
+# Дёргает Vercel /api/cron/autopost.
+# По расписанию: 9:30, 13:30 и 20:00 по Астане (UTC+5) = 4:30, 8:30, 15:00 UTC.
+# Перенесено сюда из vercel.json, потому что бесплатный Vercel запускает cron примерно раз в сутки.
+# Кнопка Run workflow — опубликовать следующий пост из очереди прямо сейчас.
 on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "30 8 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch:
 
 jobs:
