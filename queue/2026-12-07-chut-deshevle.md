@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Разбор частой ошибки срочной продажи: 'чуть дешевле рынка' и ожидание."
+notes: 'Разбор частой ошибки срочной продажи: ''чуть дешевле рынка'' и ожидание.'
 media: []
+published_at: '2026-12-06 15:22'
+threads_post_id: '18345519394262573'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgnKjPNIGri'
 ---
 
 # Самая частая ошибка при срочной продаже: выставить квартиру «чуть дешевле рынка» и ждать.
