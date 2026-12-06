@@ -1,9 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "crons": [
-    { "path": "/api/cron/autopost", "schedule": "30 4 * * *" },
-    { "path": "/api/cron/autopost", "schedule": "30 8 * * *" },
-    { "path": "/api/cron/autopost", "schedule": "0 15 * * *" },
     { "path": "/api/cron/queue-refill", "schedule": "0 3 * * *" },
     { "path": "/api/cron/weekly-analysis", "schedule": "0 4 * * 1" },
     { "path": "/api/cron/token-refresh", "schedule": "0 6 * * 1" }
