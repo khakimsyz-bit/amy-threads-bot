@@ -1,9 +1,14 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Крючок про время звонка; показать опыт и главный вопрос — сколько у человека времени."
+notes: >-
+  Крючок про время звонка; показать опыт и главный вопрос — сколько у человека
+  времени.
 media: []
+published_at: '2026-12-07 09:49'
+threads_post_id: '18005309601004262'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgpJTrpm2SI'
 ---
 
 # Мне редко звонят в понедельник утром. Чаще в пятницу вечером.
