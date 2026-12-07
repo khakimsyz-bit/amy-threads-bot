@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: discovery
-notes: "M1 / Триггер: момент, когда человек понял, что ждать нельзя."
+notes: 'M1 / Триггер: момент, когда человек понял, что ждать нельзя.'
 media: []
+published_at: '2026-12-07 05:44'
+threads_post_id: '17875206741648415'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgotM2fjvXg'
 ---
 
 # Почти у каждого, кто продавал квартиру срочно, был один конкретный момент. Звонок из банка, письмо от ЧСИ, разговор с бывшим супругом.
