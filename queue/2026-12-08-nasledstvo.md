@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "История-типаж про наследство: сложность в людях, а не в документах."
+notes: 'История-типаж про наследство: сложность в людях, а не в документах.'
 media: []
+published_at: '2026-12-07 15:55'
+threads_post_id: '18118591043148674'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgpzIlHlJcx'
 ---
 
 # Наследство бывает таким: трое взрослых детей получили одну двушку.
