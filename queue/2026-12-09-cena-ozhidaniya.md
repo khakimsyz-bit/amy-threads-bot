@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Стоимость бездействия: ожидание тоже стоит денег."
+notes: 'Стоимость бездействия: ожидание тоже стоит денег.'
 media: []
+published_at: '2026-12-08 15:53'
+threads_post_id: '18123507296603145'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgsXso1ifzU'
 ---
 
 # Когда человек отказывается продавать быстрее, потому что «потеряет в цене», он часто не считает другую сторону.
