@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: discovery
-notes: "M1 / Anxiety про процесс: что тяжелее всего в продаже."
+notes: 'M1 / Anxiety про процесс: что тяжелее всего в продаже.'
 media: []
+published_at: '2026-12-08 05:29'
+threads_post_id: '18351269815283682'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgrQStalWW4'
 ---
 
 # Продажа квартиры выматывает не деньгами. Она выматывает ожиданием.
