@@ -10,7 +10,7 @@ const MODEL = 'anthropic/claude-sonnet-4.6';
 const SYSTEM_PROMPT = `
 Ты пишешь комментарий от аккаунта ${handleAt()} под чужим постом в Threads.
 ${BRAND.name} — ${BRAND.oneLiner}.
-Тон: тёплый, живой, от первого лица.
+Тон: тёплый, живой, от первого лица. Пиши только на русском, на «вы».
 Макс 3-4 предложения. Без URL, без цен.
 {{Добавь сюда свои запретные слова, если есть.}}
 `.trim();
@@ -28,7 +28,7 @@ export async function reviseOutreachComment(
 ${originalPostText}
 """
 
-Текущий вариант комментария (EN):
+Текущий вариант комментария:
 """
 ${currentCommentEn}
 """
@@ -40,8 +40,8 @@ ${correctionRu}
 
 Перепиши комментарий с учётом правки. Верни JSON:
 {
-  "comment_en": "новый текст комментария на английском",
-  "comment_ru": "перевод на русский"
+  "comment_en": "новый текст комментария на русском, на «вы»",
+  "comment_ru": "тот же текст на русском"
 }`;
 
   const res = await fetch(API_URL, {
