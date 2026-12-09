@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: brand
-notes: "Объяснить название аккаунта и чем выкуп отличается от риелтора."
+notes: Объяснить название аккаунта и чем выкуп отличается от риелтора.
 media: []
+published_at: '2026-12-09 06:02'
+threads_post_id: '18044992802838429'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dgt44n8FptP'
 ---
 
 # Почему «не риелтор»?
