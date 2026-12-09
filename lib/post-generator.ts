@@ -55,7 +55,7 @@ async function chat(
 export interface GeneratedPost {
   goal: ContentGoal;
   castdev_module?: string; // только для discovery
-  text_en: string; // готовый английский текст
+  text_en: string; // готовый текст поста (на русском; имя поля оставлено для совместимости)
   suggested_filename: string; // например "2026-05-28-discovery-anxiety.md"
   rationale: string; // 1-2 строки на русском — почему такой пост
 }
@@ -116,6 +116,7 @@ export async function generatePost(forceGoal?: ContentGoal): Promise<GeneratedPo
 
   const userPrompt = `
 Сгенери ОДИН пост для Threads-аккаунта ${handleAt()}.
+Пиши ТОЛЬКО на русском языке, обращение к читателю на «вы».
 
 # Тип поста: ${goal}
 ${spec.description}
@@ -137,7 +138,7 @@ ${recentBlock}
 
 ## Формат ответа — СТРОГО JSON
 {
-  "text_en": "готовый английский текст поста, без кавычек",
+  "text_en": "готовый текст поста НА РУССКОМ ЯЗЫКЕ, без кавычек",
   "rationale": "1-2 предложения на русском — почему такой пост, что именно ловим"
 }
 
