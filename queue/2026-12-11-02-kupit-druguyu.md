@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Реальная история: продали, чтобы купить другую квартиру."
+notes: 'Реальная история: продали, чтобы купить другую квартиру.'
 media: []
+published_at: '2026-12-10 16:23'
+threads_post_id: '17893291698477469'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgxkyWfEVUv'
 ---
 
 # Бывает и так: деньги нужны не на долги, а на новую квартиру.
