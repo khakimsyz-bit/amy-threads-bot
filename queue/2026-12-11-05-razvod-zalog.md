@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Реальная история: развод, залог 25 млн и долг за коммуналку."
+notes: 'Реальная история: развод, залог 25 млн и долг за коммуналку.'
 media: []
+published_at: '2026-12-11 16:16'
+threads_post_id: '18261856867308923'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dg0Iu5uFss1'
 ---
 
 # Развод. Квартира в залоге на 25 миллионов. И ещё 800 тысяч долга за коммуналку.
