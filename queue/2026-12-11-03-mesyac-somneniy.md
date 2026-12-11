@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Реальная история: месяц сомнений, пока капали проценты."
+notes: 'Реальная история: месяц сомнений, пока капали проценты.'
 media: []
+published_at: '2026-12-11 05:47'
+threads_post_id: '18611369824068143'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DgzAysaFeCd'
 ---
 
 # Он платил кредиты, займы и ломбарды. Каждый месяц большие суммы, и почти всё уходило на проценты.
