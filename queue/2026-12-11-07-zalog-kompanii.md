@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Реальная история: залог в компании 9 млн + МФО."
+notes: 'Реальная история: залог в компании 9 млн + МФО.'
 media: []
+published_at: '2026-12-12 09:41'
+threads_post_id: '18180532195406962'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dg2AZ2aFgE-'
 ---
 
 # Этот собственник пришёл ко мне через знакомых.
