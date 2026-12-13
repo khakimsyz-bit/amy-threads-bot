@@ -13,6 +13,16 @@ export function escape(text: string): string {
     .replace(/>/g, '&gt;');
 }
 
+// Нужен ли перевод комментария: только если он не на русском
+// (английский, казахский и т.п.). Русский комментарий показываем как есть.
+function needsTranslation(text: string): boolean {
+  const letters = (text.match(/[A-Za-z\u00C0-\u024F\u0400-\u04FF]/g) || []).length;
+  if (letters === 0) return false;
+  const cyrillic = (text.match(/[\u0400-\u04FF]/g) || []).length;
+  const kazakh = /[әғқңөұүһіӘҒҚҢӨҰҮҺІ]/.test(text);
+  return kazakh || cyrillic / letters < 0.6;
+}
+
 // Собирает текст сообщения для одного диалога — комментарий + черновик ответа
 export function formatDialog(d: Dialog): { text: string; keyboard: InlineKeyboard } {
   if (d.status === 'done' && d.skip_reason) {
@@ -32,11 +42,14 @@ export function formatDialog(d: Dialog): { text: string; keyboard: InlineKeyboar
     `От <b>@${escape(d.reply_username)}</b>\n` +
     `<a href="${escape(d.reply_permalink)}">открыть в Threads</a>`;
 
-  const originalBlock =
-    `\n\n<b>Оригинал:</b>\n<blockquote>${escape(d.reply_text_en)}</blockquote>`;
+  const showTranslation = !!d.comment_ru && needsTranslation(d.reply_text_en);
 
-  const translationBlock = d.comment_ru
-    ? `<b>Перевод:</b>\n<blockquote>${escape(d.comment_ru)}</blockquote>`
+  const originalBlock = showTranslation
+    ? `\n\n<b>Оригинал:</b>\n<blockquote>${escape(d.reply_text_en)}</blockquote>`
+    : `\n\n<b>Комментарий:</b>\n<blockquote>${escape(d.reply_text_en)}</blockquote>`;
+
+  const translationBlock = showTranslation
+    ? `<b>Перевод:</b>\n<blockquote>${escape(d.comment_ru ?? '')}</blockquote>`
     : '';
 
   if (d.status === 'awaiting_approval') {
@@ -66,11 +79,11 @@ export function formatDialog(d: Dialog): { text: string; keyboard: InlineKeyboar
   }
 
   if (d.status === 'scheduled_publish') {
-    const publishAt = d.publish_at ? new Date(d.publish_at).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) : '';
+    const publishAt = d.publish_at ? new Date(d.publish_at).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty' }) : '';
     const text =
       [header, originalBlock, translationBlock].filter(Boolean).join('\n\n') +
       `\n\n<b>Одобренный черновик (рус):</b>\n<blockquote>${escape(d.draft_ru)}</blockquote>` +
-      `\n\n⏱ <i>Публикация запланирована на ${escape(publishAt)} (МСК)</i>`;
+      `\n\n⏱ <i>Публикация запланирована на ${escape(publishAt)} (Астана)</i>`;
     return {
       text,
       keyboard: [[{ text: '❌ Отменить публикацию', callback_data: `cancel:${d.id}` }]],
