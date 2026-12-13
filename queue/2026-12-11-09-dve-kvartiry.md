@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Реальная история: подрядчик продал сразу две квартиры ради оборотки."
+notes: 'Реальная история: подрядчик продал сразу две квартиры ради оборотки.'
 media: []
+published_at: '2026-12-13 06:08'
+threads_post_id: '18225117652356986'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dg4Mt_okWGG'
 ---
 
 # Не все продают квартиру из-за долгов.
