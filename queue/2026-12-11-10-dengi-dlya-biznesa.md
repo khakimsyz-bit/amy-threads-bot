@@ -1,9 +1,12 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: subscribe
-notes: "Реальная история: залог 12 млн закрыли, остальное ушло в бизнес."
+notes: 'Реальная история: залог 12 млн закрыли, остальное ушло в бизнес.'
 media: []
+published_at: '2026-12-13 09:56'
+threads_post_id: '18149233900606363'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dg4m1v5lRp0'
 ---
 
 # Квартиру купили год назад, она была в залоге у банка на 12 миллионов.
