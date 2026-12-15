@@ -1,9 +1,14 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: discovery
-notes: "Дискуссия: наследство и давление семьи. Тема навеяна чужим постом в Threads, текст свой."
+notes: >-
+  Дискуссия: наследство и давление семьи. Тема навеяна чужим постом в Threads,
+  текст свой.
 media: []
+published_at: '2026-12-15 10:13'
+threads_post_id: '18084586943590913'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dg9yaTHG9EL'
 ---
 
 # Человек получает в наследство квартиру родителей.
