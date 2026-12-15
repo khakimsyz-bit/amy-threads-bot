@@ -1,9 +1,14 @@
 ---
-status: draft
+status: posted
 platform: threads
 goal: discovery
-notes: "Обсуждение чужого поста о наследстве и давлении мужа. Без имени и ссылки на автора."
+notes: >-
+  Обсуждение чужого поста о наследстве и давлении мужа. Без имени и ссылки на
+  автора.
 media: []
+published_at: '2026-12-15 16:20'
+threads_post_id: '18157501285561254'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dg-caEAkQKq'
 ---
 
 # Случайно прочитал в Threads пост одной девушки.
