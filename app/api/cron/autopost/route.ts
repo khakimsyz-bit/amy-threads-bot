@@ -2,7 +2,7 @@
 // (по расписанию из vercel.json).
 // Берёт следующий draft из queue/, публикует, обновляет статус, шлёт Telegram.
 import { NextResponse } from 'next/server';
-import { extractMediaForPost, markPosted, nextDraft } from '@/lib/queue';
+import { extractMediaForPost, markPosted, markSkipped, nextDraft } from '@/lib/queue';
 import { publish } from '@/lib/threads';
 import { sendTelegram } from '@/lib/telegram';
 import { acquireLock, releaseLock, get, setWithTtl } from '@/lib/redis';
@@ -11,6 +11,9 @@ import { acquireLock, releaseLock, get, setWithTtl } from '@/lib/redis';
 // и пометка «этот файл уже опубликован» на случай, если markPosted в репо упал.
 const AUTOPOST_LOCK = 'lock:autopost';
 const postedKey = (path: string) => `posted:${path}`;
+
+// Жёсткий лимит Threads на один пост.
+const THREADS_MAX_CHARS = 500;
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300; // 5 минут — хватит на тред
@@ -46,6 +49,23 @@ export async function GET(req: Request) {
   let item: Awaited<ReturnType<typeof nextDraft>> = null;
   try {
     item = await nextDraft();
+    // Пост длиннее лимита Threads не опубликуется никогда. Помечаем его too_long,
+    // предупреждаем в Telegram и берём следующий — чтобы очередь не вставала.
+    for (
+      let guard = 0;
+      item && guard < 10 && item.posts.some((p) => p.length > THREADS_MAX_CHARS);
+      guard++
+    ) {
+      const longest = Math.max(...item.posts.map((p) => p.length));
+      const skippedName = item.path.split('/').pop() ?? item.path;
+      await markSkipped(item, 'too_long');
+      await sendTelegram(
+        `<b>⚠️ Пост пропущен: длиннее ${THREADS_MAX_CHARS} символов</b>\n` +
+          `Файл: <code>${skippedName}</code>\nДлина: ${longest}\n` +
+          `Сократите текст и поставьте <code>status: draft</code>, чтобы он снова встал в очередь.`
+      ).catch(() => {});
+      item = await nextDraft();
+    }
     if (!item) {
       // Уведомление «очередь пуста» отключено: теперь посты идут не из очереди,
       // а пишутся вручную → согласование → только потом кладутся в очередь.
