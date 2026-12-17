@@ -162,3 +162,18 @@ export async function markPosted(
     item.sha
   );
 }
+
+// Пометить пост как пропущенный (например, too_long — длиннее лимита Threads).
+// nextDraft() берёт только status: draft или пустой, так что такой пост больше
+// не блокирует очередь. Чтобы вернуть — исправить текст и поставить status: draft.
+export async function markSkipped(item: QueueItem, status: string): Promise<void> {
+  const newFm = { ...item.frontmatter, status };
+  const parsed = matter(item.rawContent);
+  const newContent = matter.stringify(parsed.content, newFm);
+  await putFile(
+    item.path,
+    newContent,
+    `skipped (${status}): ${item.path.split('/').pop()}`,
+    item.sha
+  );
+}
