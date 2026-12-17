@@ -20,6 +20,10 @@ import {
   pickModuleForDiscovery,
 } from './castdev';
 import { getBrandVoicePrompt } from './brand';
+import { listPendingDrafts } from './post-draft';
+
+// Жёсткий лимит Threads на один пост.
+const MAX_POST_CHARS = 500;
 import { handleAt } from './brand-config';
 
 // Тонкий wrapper над тем же OpenRouter что в lib/openrouter.ts, но без CommentContext.
@@ -92,13 +96,46 @@ function extractRecentGoals(recent: QueueItem[]): ContentGoal[] {
     .filter((g): g is ContentGoal => g === 'subscribe' || g === 'discovery' || g === 'brand');
 }
 
+// Посты, которые ещё НЕ опубликованы: одобренные в очереди (status: draft)
+// и ждущие одобрения в Telegram. Учитываем их, чтобы новая пачка не
+// повторяла их тип и тему (раньше приходили 3 почти одинаковых поста).
+interface UpcomingPost {
+  goal: ContentGoal;
+  text: string;
+}
+
+async function upcomingPosts(): Promise<UpcomingPost[]> {
+  const out: UpcomingPost[] = [];
+  try {
+    const items = await listQueue();
+    for (const it of items) {
+      const st = String(it.frontmatter.status ?? '').toLowerCase();
+      if (st === '' || st === 'draft') {
+        const g = String(it.frontmatter.goal ?? 'brand').toLowerCase() as ContentGoal;
+        out.push({ goal: g, text: it.posts[0] ?? '' });
+      }
+    }
+  } catch {
+    // не критично — просто не учтём
+  }
+  try {
+    const pending = await listPendingDrafts();
+    for (const d of pending) out.push({ goal: d.goal, text: d.text_en });
+  } catch {
+    // не критично
+  }
+  return out.filter((p) => p.goal === 'subscribe' || p.goal === 'discovery' || p.goal === 'brand');
+}
+
 // =====================================================================
 // Главная функция — сгенерить пост.
 // Если goal=undefined — Amy сама выбирает по ротации.
 // =====================================================================
 export async function generatePost(forceGoal?: ContentGoal): Promise<GeneratedPost> {
   const recent = await recentPostedItems(14);
-  const recentGoals = extractRecentGoals(recent);
+  const upcoming = await upcomingPosts();
+  // Цели ещё не опубликованных постов тоже считаем, иначе в пачке будет один тип.
+  const recentGoals = [...upcoming.map((u) => u.goal), ...extractRecentGoals(recent)];
   const goal = forceGoal ?? pickNextGoal(recentGoals);
   const spec = GOAL_SPECS[goal];
 
@@ -113,6 +150,9 @@ export async function generatePost(forceGoal?: ContentGoal): Promise<GeneratedPo
   }
 
   const recentBlock = buildRecentContext(recent);
+  const upcomingBlock = upcoming.length
+    ? upcoming.map((u, i) => `${i + 1}. [goal: ${u.goal}] ${u.text.slice(0, 200)}…`).join('\n\n')
+    : '(нет)';
 
   const userPrompt = `
 Сгенери ОДИН пост для Threads-аккаунта ${handleAt()}.
@@ -131,10 +171,13 @@ ${spec.optimize_for}
 ${spec.avoid.map((a) => `- ${a}`).join('\n')}
 
 ## Целевая длина первого поста
-${spec.target_length_chars[0]}–${spec.target_length_chars[1]} символов.${castdevBlock}
+${spec.target_length_chars[0]}–${spec.target_length_chars[1]} символов. ЖЁСТКИЙ ЛИМИТ THREADS — ${MAX_POST_CHARS} символов вместе с пробелами и переносами строк, превышать нельзя.${castdevBlock}
 
 ## Последние ${recent.length} постов аккаунта (чтобы не повторяться по теме/хуку/деталям)
 ${recentBlock}
+
+## Уже написаны и ждут публикации или одобрения (НЕ повторяй их тему, хук и формулировки)
+${upcomingBlock}
 
 ## Формат ответа — СТРОГО JSON
 {
@@ -167,9 +210,31 @@ ${recentBlock}
   const text = (parsed.text_en ?? '').trim().replace(/^["«'"]|["»'"]$/g, '');
   if (!text) throw new Error(`LLM вернул пустой text_en: ${raw.slice(0, 300)}`);
 
+  // Лимит Threads: если пост длиннее 500 символов, просим модель сократить.
+  let finalText = text;
+  for (let attempt = 0; attempt < 2 && finalText.length > MAX_POST_CHARS; attempt++) {
+    const shorter = await chat(
+      [
+        { role: 'system', content: await getBrandVoicePrompt() },
+        {
+          role: 'user',
+          content:
+            `Сократи этот пост до ${MAX_POST_CHARS - 60} символов максимум (сейчас ${finalText.length}). ` +
+            `Сохрани смысл, голос, обращение на «вы» и финальную фразу. Верни ТОЛЬКО текст поста, без кавычек и пояснений.\n\n"""\n${finalText}\n"""`,
+        },
+      ],
+      700
+    );
+    const cut = shorter.trim().replace(/^["«'"]|["»'"]$/g, '');
+    if (cut) finalText = cut;
+  }
+  if (finalText.length > MAX_POST_CHARS) {
+    throw new Error(`Пост длиннее ${MAX_POST_CHARS} символов (${finalText.length}) даже после сокращения`);
+  }
+
   // Имя файла: дата + цель + slug из первых слов
   const today = new Date().toISOString().slice(0, 10);
-  const slug = text
+  const slug = finalText
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
     .split(/\s+/)
@@ -182,7 +247,7 @@ ${recentBlock}
   return {
     goal,
     castdev_module: castdevModuleId,
-    text_en: text,
+    text_en: finalText,
     suggested_filename: filename,
     rationale: parsed.rationale ?? '',
   };
