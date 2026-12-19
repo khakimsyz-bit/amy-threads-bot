@@ -4,6 +4,7 @@
 import { NextResponse } from 'next/server';
 import { listQueue } from '@/lib/queue';
 import { generatePost } from '@/lib/post-generator';
+import type { ContentGoal } from '@/lib/content-strategy';
 import { genDraftId, saveDraft, listPendingDrafts, PostDraft } from '@/lib/post-draft';
 import { formatDraft } from '@/lib/format';
 import { sendTelegram } from '@/lib/telegram';
@@ -44,10 +45,13 @@ export async function GET(req: Request) {
   const need = Math.min(GENERATE_BATCH, QUEUE_MIN - totalUpcoming);
   const generated: string[] = [];
   const errors: string[] = [];
+  // Типы, уже сгенерированные в этой пачке — чтобы не присылать 3 поста одного типа.
+  const usedGoals: ContentGoal[] = [];
 
   for (let i = 0; i < need; i++) {
     try {
-      const gen = await generatePost();
+      const gen = await generatePost(undefined, usedGoals);
+      usedGoals.push(gen.goal);
       const draft: PostDraft = {
         id: genDraftId(),
         goal: gen.goal,
