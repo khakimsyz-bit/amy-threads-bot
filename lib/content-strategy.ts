@@ -126,3 +126,18 @@ export function pickNextGoal(recentGoals: ContentGoal[], mix: MixRatio = DEFAULT
   deficits.sort((a, b) => b[1] - a[1]);
   return deficits[0][0];
 }
+
+// Все цели, отсортированные по «отставанию» от микса (первая — самая отстающая).
+// Нужно, чтобы в одной пачке черновиков брать разные типы, а не один и тот же.
+export function rankGoals(recentGoals: ContentGoal[], mix: MixRatio = DEFAULT_MIX): ContentGoal[] {
+  const total = Math.max(recentGoals.length, 1);
+  const counts: Record<ContentGoal, number> = { subscribe: 0, discovery: 0, brand: 0 };
+  for (const g of recentGoals) counts[g]++;
+  const deficits: Array<[ContentGoal, number]> = [
+    ['subscribe', mix.subscribe - counts.subscribe / total],
+    ['discovery', mix.discovery - counts.discovery / total],
+    ['brand', mix.brand - counts.brand / total],
+  ];
+  deficits.sort((a, b) => b[1] - a[1]);
+  return deficits.map((d) => d[0]);
+}
