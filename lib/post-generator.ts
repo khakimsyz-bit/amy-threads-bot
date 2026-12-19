@@ -12,6 +12,7 @@ import {
   ContentGoal,
   GOAL_SPECS,
   pickNextGoal,
+  rankGoals,
   DEFAULT_MIX,
 } from './content-strategy';
 import {
@@ -96,6 +97,21 @@ function extractRecentGoals(recent: QueueItem[]): ContentGoal[] {
     .filter((g): g is ContentGoal => g === 'subscribe' || g === 'discovery' || g === 'brand');
 }
 
+// Русские буквы → латиница, чтобы в имени файла было видно, о чём пост.
+const TRANSLIT: Record<string, string> = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y',
+  к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f',
+  х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya',
+};
+
+function transliterate(text: string): string {
+  return text
+    .toLowerCase()
+    .split('')
+    .map((ch) => (ch in TRANSLIT ? TRANSLIT[ch] : ch))
+    .join('');
+}
+
 // Посты, которые ещё НЕ опубликованы: одобренные в очереди (status: draft)
 // и ждущие одобрения в Telegram. Учитываем их, чтобы новая пачка не
 // повторяла их тип и тему (раньше приходили 3 почти одинаковых поста).
@@ -131,12 +147,18 @@ async function upcomingPosts(): Promise<UpcomingPost[]> {
 // Главная функция — сгенерить пост.
 // Если goal=undefined — Amy сама выбирает по ротации.
 // =====================================================================
-export async function generatePost(forceGoal?: ContentGoal): Promise<GeneratedPost> {
+// avoidGoals — типы, которые уже есть в текущей пачке (queue-refill): берём следующий по отставанию.
+export async function generatePost(
+  forceGoal?: ContentGoal,
+  avoidGoals: ContentGoal[] = []
+): Promise<GeneratedPost> {
   const recent = await recentPostedItems(14);
   const upcoming = await upcomingPosts();
   // Цели ещё не опубликованных постов тоже считаем, иначе в пачке будет один тип.
   const recentGoals = [...upcoming.map((u) => u.goal), ...extractRecentGoals(recent)];
-  const goal = forceGoal ?? pickNextGoal(recentGoals);
+  const ranked = rankGoals(recentGoals);
+  const goal: ContentGoal =
+    forceGoal ?? ranked.find((g) => !avoidGoals.includes(g)) ?? pickNextGoal(recentGoals);
   const spec = GOAL_SPECS[goal];
 
   // Для discovery — выбираем castdev-модуль и загружаем контекст из шаблона
@@ -234,7 +256,7 @@ ${upcomingBlock}
 
   // Имя файла: дата + цель + slug из первых слов
   const today = new Date().toISOString().slice(0, 10);
-  const slug = finalText
+  const slug = transliterate(finalText)
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
     .split(/\s+/)
