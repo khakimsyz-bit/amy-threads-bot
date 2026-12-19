@@ -700,7 +700,11 @@ async function handleDraftCallback(
     await answerCallbackQuery(cb.id, 'Кладу в очередь…');
     try {
       // Создаём файл в queue/ со статусом draft — autopost cron его подхватит
-      const filename = d.suggested_filename;
+      // Уникальное имя: к предложенному имени добавляем хвост из id черновика.
+      // Иначе русские посты одного типа за день получали одинаковое имя
+      // (латинский slug пустой) и GitHub отказывал при втором одобрении.
+      const base = d.suggested_filename.replace(/\.md$/, '').replace(/-+$/, '');
+      const filename = `${base}-${d.id.slice(-5)}.md`;
       const path = `queue/${filename}`;
       const today = new Date().toISOString().slice(0, 10);
       const fm = [
