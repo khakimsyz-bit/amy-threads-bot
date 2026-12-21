@@ -1,8 +1,11 @@
 ---
-created: 2026-12-21
+created: 2026-12-21T00:00:00.000Z
 goal: subscribe
 pillar: amy_generated
-status: draft
+status: posted
+published_at: '2026-12-21 15:32'
+threads_post_id: '18106820492644461'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DhNznhTlZLD'
 ---
 
 ## Пост 1
