@@ -1,8 +1,11 @@
 ---
-created: 2026-12-24
+created: 2026-12-24T00:00:00.000Z
 goal: brand
 pillar: amy_generated
-status: draft
+status: posted
+published_at: '2026-12-24 04:58'
+threads_post_id: '18144382069632826'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DhUZe99AIN2'
 ---
 
 ## Пост 1
