@@ -1,9 +1,12 @@
 ---
-created: 2026-12-24
+created: 2026-12-24T00:00:00.000Z
 goal: discovery
 castdev_module: M1_barriers
 pillar: amy_generated
-status: draft
+status: posted
+published_at: '2026-12-24 09:04'
+threads_post_id: '18100837826148761'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/DhU1nTCFp5Q'
 ---
 
 ## Пост 1
