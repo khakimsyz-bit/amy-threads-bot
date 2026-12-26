@@ -1,9 +1,12 @@
 ---
-created: 2026-12-26
+created: 2026-12-26T00:00:00.000Z
 goal: discovery
 castdev_module: M1_barriers
 pillar: amy_generated
-status: draft
+status: posted
+published_at: '2026-12-26 15:16'
+threads_post_id: '18172157764490515'
+threads_url: 'https://www.threads.com/@ne_rieltor_astana/post/Dhap2IFG-am'
 ---
 
 ## Пост 1
